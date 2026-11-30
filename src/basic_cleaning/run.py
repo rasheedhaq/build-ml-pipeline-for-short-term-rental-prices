@@ -25,6 +25,9 @@ def clean_price_and_dates(data, min_price, max_price):
     cleaned["price"] = pd.to_numeric(cleaned["price"], errors="coerce")
     cleaned = cleaned.loc[cleaned["price"].between(min_price, max_price)].copy()
     cleaned["last_review"] = pd.to_datetime(cleaned["last_review"], errors="coerce")
+    if {"longitude", "latitude"}.issubset(cleaned.columns):
+        idx = cleaned["longitude"].between(-74.25, -73.50) & cleaned["latitude"].between(40.5, 41.2)
+        cleaned = cleaned.loc[idx].copy()
     return cleaned
 
 

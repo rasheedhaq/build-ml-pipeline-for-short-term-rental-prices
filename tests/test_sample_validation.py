@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pandas as pd
-import pytest
 from omegaconf import OmegaConf
 
 from src.basic_cleaning.run import clean_price_and_dates
@@ -26,11 +25,21 @@ def test_official_sample1_passes_initial_validation():
     checks.test_proper_boundaries(data)
 
 
-def test_official_sample2_fails_initial_geographic_gate():
+def test_official_sample2_passes_after_geographic_filter():
     data = load_cleaned_sample("sample2.csv")
     checks.test_column_names(data)
     checks.test_neighborhood_names(data)
     checks.test_row_count(data)
     checks.test_price_range(data, 10, 350)
-    with pytest.raises(AssertionError):
-        checks.test_proper_boundaries(data)
+    checks.test_proper_boundaries(data)
+
+
+def test_cleaning_drops_rows_outside_nyc_boundaries():
+    raw = pd.DataFrame({
+        "price": [100, 100],
+        "last_review": ["2019-01-01", "2019-01-01"],
+        "longitude": [-73.95, -74.50],
+        "latitude": [40.70, 40.70],
+    })
+    cleaned = clean_price_and_dates(raw, 10, 350)
+    assert cleaned["longitude"].tolist() == [-73.95]
