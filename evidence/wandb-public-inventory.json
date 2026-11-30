@@ -1,0 +1,612 @@
+{
+ "recorded_utc": "2026-11-30",
+ "method": "W&B public GraphQL API, no credentials, cookies or netrc",
+ "entity": "rashaq",
+ "project": "nyc_airbnb",
+ "project_url": "https://wandb.ai/rashaq/nyc_airbnb",
+ "access": "USER_READ",
+ "run_count": 23,
+ "artifacts": {
+  "sample.csv": {
+   "type": "raw_data",
+   "versions": [
+    {
+     "version": "v0",
+     "aliases": [
+      "latest",
+      "v0"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "86u8bhmw",
+     "producer_name": "magic-shape-1",
+     "producer_job_type": "download_file",
+     "consumer_runs": [
+      {
+       "run": "at59tobn",
+       "name": "cosmic-universe-7",
+       "job_type": "eda"
+      },
+      {
+       "run": "ni36p8tt",
+       "name": "chocolate-salad-2",
+       "job_type": "basic_cleaning"
+      },
+      {
+       "run": "vk765i08",
+       "name": "iconic-music-3",
+       "job_type": "eda"
+      }
+     ],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/raw_data/sample.csv/v0"
+    }
+   ]
+  },
+  "clean_sample.csv": {
+   "type": "clean_sample",
+   "versions": [
+    {
+     "version": "v0",
+     "aliases": [
+      "latest",
+      "reference",
+      "v0"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "ni36p8tt",
+     "producer_name": "chocolate-salad-2",
+     "producer_job_type": "basic_cleaning",
+     "consumer_runs": [
+      {
+       "run": "7iht7rx7",
+       "name": "absurd-bush-5",
+       "job_type": "train_val_test_split"
+      },
+      {
+       "run": "86k5s0o6",
+       "name": "happy-wood-4",
+       "job_type": "data_tests"
+      }
+     ],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/clean_sample/clean_sample.csv/v0"
+    }
+   ]
+  },
+  "trainval_data.csv": {
+   "type": "trainval_data",
+   "versions": [
+    {
+     "version": "v0",
+     "aliases": [
+      "latest",
+      "v0"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "7iht7rx7",
+     "producer_name": "absurd-bush-5",
+     "producer_job_type": "train_val_test_split",
+     "consumer_runs": [
+      {
+       "run": "4mk00xhm",
+       "name": "golden-armadillo-8",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "4wgj92rf",
+       "name": "sweet-mountain-14",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "5dtdibab",
+       "name": "eternal-deluge-22",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "6qrj52fq",
+       "name": "comic-wind-12",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "9zwpo7pc",
+       "name": "peach-sun-18",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "b7kbawnu",
+       "name": "dazzling-sky-13",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "bfrwv65f",
+       "name": "amber-resonance-11",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "cc4grcqs",
+       "name": "denim-snowball-6",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "ie8rrzpj",
+       "name": "iconic-water-9",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "kyp2v573",
+       "name": "worthy-totem-19",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "l3ygamdp",
+       "name": "fiery-moon-21",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "osmy40eu",
+       "name": "royal-cherry-20",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "p8xuv77z",
+       "name": "crimson-capybara-16",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "q2458m2t",
+       "name": "restful-wind-17",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "uvb79gsr",
+       "name": "polished-terrain-10",
+       "job_type": "train_random_forest"
+      },
+      {
+       "run": "vd05loel",
+       "name": "lyric-leaf-15",
+       "job_type": "train_random_forest"
+      }
+     ],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/trainval_data/trainval_data.csv/v0"
+    }
+   ]
+  },
+  "test_data.csv": {
+   "type": "test_data",
+   "versions": [
+    {
+     "version": "v0",
+     "aliases": [
+      "latest",
+      "v0"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "7iht7rx7",
+     "producer_name": "absurd-bush-5",
+     "producer_job_type": "train_val_test_split",
+     "consumer_runs": [
+      {
+       "run": "erqqcshu",
+       "name": "valiant-frog-23",
+       "job_type": "test_model"
+      }
+     ],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/test_data/test_data.csv/v0"
+    }
+   ]
+  },
+  "random_forest_export": {
+   "type": "model_export",
+   "versions": [
+    {
+     "version": "v0",
+     "aliases": [
+      "v0"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "cc4grcqs",
+     "producer_name": "denim-snowball-6",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v0"
+    },
+    {
+     "version": "v1",
+     "aliases": [
+      "v1"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "4mk00xhm",
+     "producer_name": "golden-armadillo-8",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v1"
+    },
+    {
+     "version": "v2",
+     "aliases": [
+      "v2"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "ie8rrzpj",
+     "producer_name": "iconic-water-9",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v2"
+    },
+    {
+     "version": "v3",
+     "aliases": [
+      "v3"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "uvb79gsr",
+     "producer_name": "polished-terrain-10",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v3"
+    },
+    {
+     "version": "v4",
+     "aliases": [
+      "v4"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "bfrwv65f",
+     "producer_name": "amber-resonance-11",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v4"
+    },
+    {
+     "version": "v5",
+     "aliases": [
+      "v5"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "6qrj52fq",
+     "producer_name": "comic-wind-12",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v5"
+    },
+    {
+     "version": "v6",
+     "aliases": [
+      "v6"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "b7kbawnu",
+     "producer_name": "dazzling-sky-13",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v6"
+    },
+    {
+     "version": "v7",
+     "aliases": [
+      "v7"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "4wgj92rf",
+     "producer_name": "sweet-mountain-14",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v7"
+    },
+    {
+     "version": "v8",
+     "aliases": [
+      "v8"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "vd05loel",
+     "producer_name": "lyric-leaf-15",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v8"
+    },
+    {
+     "version": "v9",
+     "aliases": [
+      "v9"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "p8xuv77z",
+     "producer_name": "crimson-capybara-16",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v9"
+    },
+    {
+     "version": "v10",
+     "aliases": [
+      "v10"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "q2458m2t",
+     "producer_name": "restful-wind-17",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v10"
+    },
+    {
+     "version": "v11",
+     "aliases": [
+      "v11"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "9zwpo7pc",
+     "producer_name": "peach-sun-18",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v11"
+    },
+    {
+     "version": "v12",
+     "aliases": [
+      "prod",
+      "v12"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "kyp2v573",
+     "producer_name": "worthy-totem-19",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [
+      {
+       "run": "erqqcshu",
+       "name": "valiant-frog-23",
+       "job_type": "test_model"
+      }
+     ],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v12"
+    },
+    {
+     "version": "v13",
+     "aliases": [
+      "v13"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "osmy40eu",
+     "producer_name": "royal-cherry-20",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v13"
+    },
+    {
+     "version": "v14",
+     "aliases": [
+      "v14"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "l3ygamdp",
+     "producer_name": "fiery-moon-21",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v14"
+    },
+    {
+     "version": "v15",
+     "aliases": [
+      "latest",
+      "v15"
+     ],
+     "state": "COMMITTED",
+     "producer_run": "5dtdibab",
+     "producer_name": "eternal-deluge-22",
+     "producer_job_type": "train_random_forest",
+     "consumer_runs": [],
+     "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v15"
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "name": "86u8bhmw",
+   "displayName": "magic-shape-1",
+   "jobType": "download_file",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:14:43Z",
+   "mae": null,
+   "r2": null
+  },
+  {
+   "name": "ni36p8tt",
+   "displayName": "chocolate-salad-2",
+   "jobType": "basic_cleaning",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:15:35Z",
+   "mae": null,
+   "r2": null
+  },
+  {
+   "name": "vk765i08",
+   "displayName": "iconic-music-3",
+   "jobType": "eda",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:19:39Z",
+   "mae": null,
+   "r2": null
+  },
+  {
+   "name": "86k5s0o6",
+   "displayName": "happy-wood-4",
+   "jobType": "data_tests",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:21:16Z",
+   "mae": null,
+   "r2": null
+  },
+  {
+   "name": "7iht7rx7",
+   "displayName": "absurd-bush-5",
+   "jobType": "train_val_test_split",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:22:12Z",
+   "mae": null,
+   "r2": null
+  },
+  {
+   "name": "cc4grcqs",
+   "displayName": "denim-snowball-6",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:23:13Z",
+   "mae": 34.12760059704365,
+   "r2": 0.5519152667668663
+  },
+  {
+   "name": "at59tobn",
+   "displayName": "cosmic-universe-7",
+   "jobType": "eda",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:24:11Z",
+   "mae": null,
+   "r2": null
+  },
+  {
+   "name": "4mk00xhm",
+   "displayName": "golden-armadillo-8",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:26:09Z",
+   "mae": 36.27732406550585,
+   "r2": 0.5207070287815305
+  },
+  {
+   "name": "ie8rrzpj",
+   "displayName": "iconic-water-9",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:26:24Z",
+   "mae": 33.86616590934521,
+   "r2": 0.5639304544583006
+  },
+  {
+   "name": "uvb79gsr",
+   "displayName": "polished-terrain-10",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:26:40Z",
+   "mae": 33.935399754312904,
+   "r2": 0.5598436262804234
+  },
+  {
+   "name": "bfrwv65f",
+   "displayName": "amber-resonance-11",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:26:57Z",
+   "mae": 34.057625740272094,
+   "r2": 0.5570384005635398
+  },
+  {
+   "name": "6qrj52fq",
+   "displayName": "comic-wind-12",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:27:15Z",
+   "mae": 34.20011190727763,
+   "r2": 0.5487453235002338
+  },
+  {
+   "name": "b7kbawnu",
+   "displayName": "dazzling-sky-13",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:27:33Z",
+   "mae": 37.115475089767166,
+   "r2": 0.5054298152665545
+  },
+  {
+   "name": "4wgj92rf",
+   "displayName": "sweet-mountain-14",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:27:48Z",
+   "mae": 33.92201912711846,
+   "r2": 0.5632075357871014
+  },
+  {
+   "name": "vd05loel",
+   "displayName": "lyric-leaf-15",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:28:03Z",
+   "mae": 33.97514426058321,
+   "r2": 0.5609095590074167
+  },
+  {
+   "name": "p8xuv77z",
+   "displayName": "crimson-capybara-16",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:28:20Z",
+   "mae": 34.00402427901734,
+   "r2": 0.5582232940477666
+  },
+  {
+   "name": "q2458m2t",
+   "displayName": "restful-wind-17",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:28:37Z",
+   "mae": 34.098566975922694,
+   "r2": 0.5523950365490068
+  },
+  {
+   "name": "9zwpo7pc",
+   "displayName": "peach-sun-18",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:28:55Z",
+   "mae": 36.04241363084749,
+   "r2": 0.5241031195736254
+  },
+  {
+   "name": "kyp2v573",
+   "displayName": "worthy-totem-19",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:29:11Z",
+   "mae": 33.8041660214768,
+   "r2": 0.5653887296334597
+  },
+  {
+   "name": "osmy40eu",
+   "displayName": "royal-cherry-20",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:29:31Z",
+   "mae": 33.89564515159732,
+   "r2": 0.5613192898982643
+  },
+  {
+   "name": "l3ygamdp",
+   "displayName": "fiery-moon-21",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:29:53Z",
+   "mae": 33.90987736601595,
+   "r2": 0.5586503860039699
+  },
+  {
+   "name": "5dtdibab",
+   "displayName": "eternal-deluge-22",
+   "jobType": "train_random_forest",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:30:19Z",
+   "mae": 34.08099018371806,
+   "r2": 0.5518674622819543
+  },
+  {
+   "name": "erqqcshu",
+   "displayName": "valiant-frog-23",
+   "jobType": "test_model",
+   "state": "finished",
+   "createdAt": "2026-11-27T20:33:54Z",
+   "mae": 33.28832112724478,
+   "r2": 0.580844393246321
+  }
+ ]
+}

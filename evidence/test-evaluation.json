@@ -1,0 +1,11 @@
+{
+  "run_url": "https://wandb.ai/rashaq/nyc_airbnb/runs/erqqcshu",
+  "model_artifact": "random_forest_export:v12",
+  "test_artifact": "test_data.csv:v0",
+  "test_mae": 33.28832112724478,
+  "test_r2": 0.580844393246321,
+  "validation_mae": 33.8041660214768,
+  "validation_r2": 0.5653887296334597,
+  "test_minus_validation_mae": -0.5158448942320248,
+  "held_out_used_for_selection": false
+}

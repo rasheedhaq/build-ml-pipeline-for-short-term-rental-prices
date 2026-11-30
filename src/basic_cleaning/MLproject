@@ -5,22 +5,22 @@ entry_points:
   main:
     parameters:
       input_artifact:
-        description: ## ADD DESCRIPTION
+        description: Input W&B artifact including its version or alias
         type: string
       output_artifact:
-        description: ## ADD DESCRIPTION
+        description: Name of the cleaned W&B artifact
         type: string
       output_type:
-        description: ## ADD DESCRIPTION
+        description: W&B type of the cleaned artifact
         type: string
       output_description:
-        description: ## ADD DESCRIPTION
+        description: Description of the cleaned artifact
         type: string
       min_price:
-        description: ## ADD DESCRIPTION
+        description: Minimum accepted nightly price, inclusive
         type: float
       max_price:
-        description: ## ADD DESCRIPTION
+        description: Maximum accepted nightly price, inclusive
         type: float
 
     command: >-

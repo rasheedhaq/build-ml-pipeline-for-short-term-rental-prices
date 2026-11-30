@@ -1,0 +1,133 @@
+{
+ "recorded_utc": "2026-11-30",
+ "method": "Headless Chromium, fresh context with no cookies or stored login",
+ "pages": [
+  {
+   "name": "control-missing-project",
+   "url": "https://wandb.ai/rashaq/this_project_does_not_exist_zz",
+   "status": 200,
+   "title": "Weights & Biases",
+   "found": [],
+   "denial": [
+    "page not found",
+    "404",
+    "not found",
+    "log in to"
+   ],
+   "startedWithCookies": 0
+  },
+  {
+   "name": "project-overview",
+   "url": "https://wandb.ai/rashaq/nyc_airbnb/overview",
+   "status": 200,
+   "title": "nyc_airbnb Overview \u2013 Weights & Biases",
+   "found": [
+    "nyc_airbnb"
+   ],
+   "denial": [],
+   "startedWithCookies": 0
+  },
+  {
+   "name": "runs",
+   "url": "https://wandb.ai/rashaq/nyc_airbnb/table",
+   "status": 200,
+   "title": "Rashaq's workspace | nyc_airbnb \u2013 Weights & Biases",
+   "found": [
+    "nyc_airbnb",
+    "random_forest_export",
+    "clean_sample.csv",
+    "sample.csv",
+    "trainval_data.csv",
+    "test_data.csv",
+    "prod",
+    "worthy-totem-19",
+    "mae",
+    "r2"
+   ],
+   "denial": [],
+   "startedWithCookies": 0
+  },
+  {
+   "name": "artifacts",
+   "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts",
+   "status": 200,
+   "title": "Weights & Biases",
+   "found": [
+    "nyc_airbnb",
+    "random_forest_export",
+    "clean_sample.csv",
+    "sample.csv",
+    "trainval_data.csv",
+    "test_data.csv",
+    "reference"
+   ],
+   "denial": [],
+   "startedWithCookies": 0
+  },
+  {
+   "name": "run-kyp2v573",
+   "url": "https://wandb.ai/rashaq/nyc_airbnb/runs/kyp2v573",
+   "status": 200,
+   "title": "worthy-totem-19 | Rashaq's workspace | nyc_airbnb \u2013 Weights & Biases",
+   "found": [
+    "nyc_airbnb",
+    "worthy-totem-19"
+   ],
+   "denial": [],
+   "startedWithCookies": 0
+  },
+  {
+   "name": "artifact-model-v12",
+   "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v12",
+   "status": 200,
+   "title": "nyc_airbnb Artifacts \u2013 Weights & Biases",
+   "found": [
+    "nyc_airbnb",
+    "random_forest_export",
+    "clean_sample.csv",
+    "sample.csv",
+    "trainval_data.csv",
+    "test_data.csv",
+    "prod",
+    "worthy-totem-19"
+   ],
+   "denial": [],
+   "startedWithCookies": 0
+  },
+  {
+   "name": "artifact-clean-v0",
+   "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/clean_sample/clean_sample.csv/v0",
+   "status": 200,
+   "title": "nyc_airbnb Artifacts \u2013 Weights & Biases",
+   "found": [
+    "nyc_airbnb",
+    "random_forest_export",
+    "clean_sample.csv",
+    "sample.csv",
+    "trainval_data.csv",
+    "test_data.csv",
+    "reference"
+   ],
+   "denial": [],
+   "startedWithCookies": 0
+  },
+  {
+   "name": "lineage-model-v12",
+   "url": "https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v12/lineage",
+   "status": 200,
+   "title": "nyc_airbnb Artifacts \u2013 Weights & Biases",
+   "found": [
+    "nyc_airbnb",
+    "random_forest_export",
+    "clean_sample.csv",
+    "sample.csv",
+    "trainval_data.csv",
+    "test_data.csv",
+    "prod",
+    "worthy-totem-19"
+   ],
+   "denial": [],
+   "startedWithCookies": 0
+  }
+ ]
+}

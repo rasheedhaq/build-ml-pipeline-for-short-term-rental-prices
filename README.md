@@ -6,6 +6,125 @@ to be retrained with the same cadence, necessitating an end-to-end pipeline that
 
 In this project you will build such a pipeline.
 
+## Recovery status
+
+This copy implements the W&B artifact-oriented component contracts. The download,
+cleaning, EDA, data validation, splitting, hyperparameter search and held-out test
+runs completed in W&B. The W&B project is **public**: logged-out visitors can open
+its project, Runs and Artifacts pages and the run, artifact and lineage pages below.
+The public repository releases and the release-linked sample2 failure and recovery
+are still pending.
+Local unit tests use mocked W&B boundaries, so they are not evidence that artifacts
+were published.
+See [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md) for what is complete and what remains.
+
+### Authentic evidence checkpoint
+
+- [W&B project](https://wandb.ai/rashaq/nyc_airbnb) (public; logged-out access verified: [Runs](https://wandb.ai/rashaq/nyc_airbnb/table), [Artifacts](https://wandb.ai/rashaq/nyc_airbnb/artifacts), [prod model lineage](https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v12/lineage)).
+- `sample.csv:v0`, type `raw_data`: [download run](https://wandb.ai/rashaq/nyc_airbnb/runs/86u8bhmw).
+- `clean_sample.csv:v0`, type `clean_sample`, fixed alias `reference`: [cleaning run](https://wandb.ai/rashaq/nyc_airbnb/runs/ni36p8tt).
+- `trainval_data.csv:v0` and `test_data.csv:v0`: [split run](https://wandb.ai/rashaq/nyc_airbnb/runs/7iht7rx7).
+- [Executed EDA run](https://wandb.ai/rashaq/nyc_airbnb/runs/at59tobn), consuming `sample.csv:v0`; genuine notebook outputs preserved.
+- `random_forest_export:v0`, type `model_export`: [baseline training run](https://wandb.ai/rashaq/nyc_airbnb/runs/cc4grcqs), validation MAE 34.12760059704365 and R2 0.5519152667668663.
+- Fifteen distinct Hydra grid jobs completed on `trainval_data.csv:v0`; comparison includes the baseline for 16 candidates total.
+- `random_forest_export:v12` has the verified `prod` alias: [winning validation run](https://wandb.ai/rashaq/nyc_airbnb/runs/kyp2v573), MAE 33.8041660214768 and R2 0.5653887296334597.
+- [Comparison](evidence/model-comparison.csv) and [selection record](evidence/model-selection.json) were exported from actual completed W&B producer records. The winner uses 30 TF-IDF features, RF `max_features=0.33`, 100 trees and two workers. These settings are saved in `config.yaml`; held-out data was not used for selection.
+- [Held-out evaluation run](https://wandb.ai/rashaq/nyc_airbnb/runs/erqqcshu) consumed `random_forest_export:v12` and `test_data.csv:v0`: test MAE 33.28832112724478, R2 0.580844393246321. Test MAE is 0.5158448942320248 lower than validation MAE. [Evaluation record](evidence/test-evaluation.json) was exported from the actual completed run after model selection.
+
+- The [anonymous inventory](evidence/wandb-public-inventory.json) and
+  [logged-out page check](evidence/wandb-anonymous-page-check.json) were recorded without
+  credentials or cookies. A control URL for a missing project shows a 404 page, while
+  every project page above renders its runs, artifacts and aliases.
+
+These links point to real runs and artifact versions. The release evidence is still
+pending, so do not submit until the remaining gates pass.
+
+### Publication gates
+
+The W&B visibility gate has passed. The public source repository must be confirmed
+before publication.
+Do not push to the Udacity upstream remote or the enclosing workspace repository.
+Only after public access passes can the initial release, authentic sample2
+failure, corrected patch release and clean-extraction ZIP checks be completed.
+
+Run local regression tests in an isolated Python 3.13 environment:
+
+```bash
+python -m pip install -r requirements-test.txt
+MLFLOW_DISABLE_TELEMETRY=true MPLBACKEND=Agg python -m pytest -q
+```
+
+The local suite also checks the supplied sample1 against the initial cleaning and
+validation rules and reproduces sample2's expected geographic validation failure.
+These are offline regression tests, not a substitute for the required public
+1.0.0 failure and 1.0.1 recovery runs.
+
+Artifact names, types, descriptions and aliases are configured in `config.yaml`.
+Set `WANDB_ENTITY` securely in the terminal, or set the non-secret `main.entity`
+configuration. Authenticate with interactive `wandb login`; never put API keys in
+configuration, notebooks, Git history or the submission ZIP.
+The pipeline and notebook both give `WANDB_ENTITY` precedence over `main.entity`,
+so an explicit environment override does not accidentally write to this
+submission's configured owner.
+
+All environments pin W&B 0.22.3 rather than the starter's 0.21.3 because
+[0.22.3 added support for API keys longer than 40 characters](https://github.com/wandb/wandb/releases/tag/v0.22.3).
+Use the matching environment's `wandb login --relogin --verify` command and paste
+the key only into its interactive prompt. Revoke any key exposed in chat or logs
+before replacing it; do not shorten a new-format key to work around an old SDK.
+
+Conda environments use `conda-forge` with `nodefaults`, retaining package pins
+without requiring acceptance of the Anaconda `defaults` channel terms. On an
+Azure-managed host, override inherited MLflow tracking before running the project:
+
+```bash
+export MLFLOW_TRACKING_URI="file://$PWD/mlruns"
+export MLFLOW_REGISTRY_URI="$MLFLOW_TRACKING_URI"
+```
+
+This local MLflow store records orchestration; W&B remains the required artifact
+and experiment system. Exclude the local store from the submission ZIP.
+
+If the host's Conda configuration still checks Anaconda terms before reading the
+environment file, use these process-local overrides as well:
+
+```bash
+export CONDA_CHANNELS=conda-forge
+export CONDA_DEFAULT_CHANNELS=https://conda.anaconda.org/conda-forge
+```
+
+They point the inherited `defaults` alias at conda-forge for this shell only;
+they do not accept terms or modify shared Conda settings.
+
+The EDA environment pins setuptools 80.9.0 because ydata-profiling 4.17.0 imports
+the legacy `pkg_resources` module, removed by newer setuptools releases.
+
+The current cleaning implementation is the **initial-release candidate**: it applies
+price/date cleaning only. Do not add the geographic correction until the initial
+release's sample2 boundary-test failure has been recorded. The previous corrected
+implementation is preserved separately and has not been modified.
+
+Run the specified 15-job validation grid without repeating download or splitting:
+
+```bash
+mlflow run . -P steps=train_random_forest \
+  -P hydra_options='-m modeling.max_tfidf_features=10,15,30 modeling.random_forest.max_features=0.1,0.33,0.5,0.75,1.0 modeling.random_forest.n_jobs=2'
+```
+
+The fraction `1.0` means all features; integer `1` has different scikit-learn
+semantics. Two workers limit CPU consumption on a shared host. The root MLproject
+places Hydra flags before positional overrides so multirun parses correctly.
+
+After verifying the `prod` alias, run the explicit held-out evaluation:
+
+```bash
+mlflow run . -P steps=test_regression_model
+```
+
+The recorded evaluation used `prod` = `random_forest_export:v12` and
+`test_data.csv:latest` = `test_data.csv:v0`. Verify these references before
+reproducing it; future dataset releases can move `latest`.
+
 ## Table of contents
 
 - [Introduction](#build-an-ML-Pipeline-for-Short-Term-Rental-Prices-in-NYC)

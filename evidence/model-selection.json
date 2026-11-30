@@ -1,0 +1,20 @@
+{
+  "criterion": "lowest validation MAE on trainval_data.csv:v0",
+  "candidate_count": 16,
+  "required_grid_combinations_verified": 15,
+  "selected": {
+    "artifact": "random_forest_export:v12",
+    "run_url": "https://wandb.ai/rashaq/nyc_airbnb/runs/kyp2v573",
+    "mae": 33.8041660214768,
+    "r2": 0.5653887296334597,
+    "max_tfidf_features": 30,
+    "max_features": 0.33,
+    "n_estimators": 100,
+    "n_jobs": 2,
+    "random_seed": 42,
+    "val_size": 0.2
+  },
+  "alias": "prod",
+  "trainval_artifact": "trainval_data.csv:v0",
+  "held_out_used_for_selection": false
+}

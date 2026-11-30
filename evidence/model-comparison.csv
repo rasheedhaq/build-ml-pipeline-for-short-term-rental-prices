@@ -1,0 +1,17 @@
+artifact,run_url,mae,r2,max_tfidf_features,max_features,n_estimators,n_jobs,random_seed,val_size
+random_forest_export:v12,https://wandb.ai/rashaq/nyc_airbnb/runs/kyp2v573,33.8041660214768,0.5653887296334597,30,0.33,100,2,42,0.2
+random_forest_export:v2,https://wandb.ai/rashaq/nyc_airbnb/runs/ie8rrzpj,33.86616590934521,0.5639304544583006,10,0.33,100,2,42,0.2
+random_forest_export:v13,https://wandb.ai/rashaq/nyc_airbnb/runs/osmy40eu,33.89564515159732,0.5613192898982643,30,0.5,100,2,42,0.2
+random_forest_export:v14,https://wandb.ai/rashaq/nyc_airbnb/runs/l3ygamdp,33.90987736601595,0.5586503860039699,30,0.75,100,2,42,0.2
+random_forest_export:v7,https://wandb.ai/rashaq/nyc_airbnb/runs/4wgj92rf,33.92201912711846,0.5632075357871014,15,0.33,100,2,42,0.2
+random_forest_export:v3,https://wandb.ai/rashaq/nyc_airbnb/runs/uvb79gsr,33.935399754312904,0.5598436262804234,10,0.5,100,2,42,0.2
+random_forest_export:v8,https://wandb.ai/rashaq/nyc_airbnb/runs/vd05loel,33.97514426058321,0.5609095590074167,15,0.5,100,2,42,0.2
+random_forest_export:v9,https://wandb.ai/rashaq/nyc_airbnb/runs/p8xuv77z,34.00402427901734,0.5582232940477666,15,0.75,100,2,42,0.2
+random_forest_export:v4,https://wandb.ai/rashaq/nyc_airbnb/runs/bfrwv65f,34.057625740272094,0.5570384005635398,10,0.75,100,2,42,0.2
+random_forest_export:v15,https://wandb.ai/rashaq/nyc_airbnb/runs/5dtdibab,34.08099018371806,0.5518674622819543,30,1.0,100,2,42,0.2
+random_forest_export:v10,https://wandb.ai/rashaq/nyc_airbnb/runs/q2458m2t,34.098566975922694,0.5523950365490068,15,1.0,100,2,42,0.2
+random_forest_export:v0,https://wandb.ai/rashaq/nyc_airbnb/runs/cc4grcqs,34.12760059704365,0.5519152667668663,5,0.5,100,2,42,0.2
+random_forest_export:v5,https://wandb.ai/rashaq/nyc_airbnb/runs/6qrj52fq,34.20011190727763,0.5487453235002338,10,1.0,100,2,42,0.2
+random_forest_export:v11,https://wandb.ai/rashaq/nyc_airbnb/runs/9zwpo7pc,36.042413630847484,0.5241031195736254,30,0.1,100,2,42,0.2
+random_forest_export:v1,https://wandb.ai/rashaq/nyc_airbnb/runs/4mk00xhm,36.27732406550585,0.5207070287815305,10,0.1,100,2,42,0.2
+random_forest_export:v6,https://wandb.ai/rashaq/nyc_airbnb/runs/b7kbawnu,37.115475089767166,0.5054298152665545,15,0.1,100,2,42,0.2

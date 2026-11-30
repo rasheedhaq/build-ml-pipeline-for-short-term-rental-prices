@@ -1,0 +1,59 @@
+{
+  "verification": "W&B API producer/consumer graph; public UI access still blocked",
+  "artifacts": [
+    {
+      "artifact": "sample.csv:v0",
+      "type": "raw_data",
+      "producer_run_url": "https://wandb.ai/rashaq/nyc_airbnb/runs/86u8bhmw",
+      "consumed_artifacts": [],
+      "aliases": [
+        "latest"
+      ]
+    },
+    {
+      "artifact": "clean_sample.csv:v0",
+      "type": "clean_sample",
+      "producer_run_url": "https://wandb.ai/rashaq/nyc_airbnb/runs/ni36p8tt",
+      "consumed_artifacts": [
+        "sample.csv:v0"
+      ],
+      "aliases": [
+        "latest",
+        "reference"
+      ]
+    },
+    {
+      "artifact": "trainval_data.csv:v0",
+      "type": "trainval_data",
+      "producer_run_url": "https://wandb.ai/rashaq/nyc_airbnb/runs/7iht7rx7",
+      "consumed_artifacts": [
+        "clean_sample.csv:v0"
+      ],
+      "aliases": [
+        "latest"
+      ]
+    },
+    {
+      "artifact": "test_data.csv:v0",
+      "type": "test_data",
+      "producer_run_url": "https://wandb.ai/rashaq/nyc_airbnb/runs/7iht7rx7",
+      "consumed_artifacts": [
+        "clean_sample.csv:v0"
+      ],
+      "aliases": [
+        "latest"
+      ]
+    },
+    {
+      "artifact": "random_forest_export:v12",
+      "type": "model_export",
+      "producer_run_url": "https://wandb.ai/rashaq/nyc_airbnb/runs/kyp2v573",
+      "consumed_artifacts": [
+        "trainval_data.csv:v0"
+      ],
+      "aliases": [
+        "prod"
+      ]
+    }
+  ]
+}
