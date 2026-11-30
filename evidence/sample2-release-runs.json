@@ -1,0 +1,138 @@
+{
+  "source": "anonymous W&B GraphQL read (no credentials)",
+  "repository": "https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices",
+  "releases": {
+    "1.0.0": {
+      "release_url": "https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices/releases/tag/1.0.0",
+      "command": "mlflow run https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices.git -v 1.0.0 -P hydra_options=\"etl.sample='sample2.csv'\"",
+      "runs": [
+        {
+          "name": "l8k01oej",
+          "displayName": "upbeat-morning-24",
+          "jobType": "download_file",
+          "state": "finished",
+          "createdAt": "2026-11-30T12:36:18Z",
+          "metrics": {},
+          "outputs": [
+            "sample.csv:v1"
+          ],
+          "inputs": [],
+          "url": "https://wandb.ai/rashaq/nyc_airbnb/runs/l8k01oej"
+        },
+        {
+          "name": "znz6vf6w",
+          "displayName": "magic-butterfly-25",
+          "jobType": "basic_cleaning",
+          "state": "finished",
+          "createdAt": "2026-11-30T12:36:25Z",
+          "metrics": {},
+          "outputs": [
+            "clean_sample.csv:v1"
+          ],
+          "inputs": [
+            "sample.csv:v1"
+          ],
+          "url": "https://wandb.ai/rashaq/nyc_airbnb/runs/znz6vf6w"
+        },
+        {
+          "name": "cfh1tlni",
+          "displayName": "exalted-sky-26",
+          "jobType": "data_tests",
+          "state": "finished",
+          "createdAt": "2026-11-30T12:36:34Z",
+          "metrics": {},
+          "outputs": [],
+          "inputs": [
+            "clean_sample.csv:v1",
+            "clean_sample.csv:v0"
+          ],
+          "url": "https://wandb.ai/rashaq/nyc_airbnb/runs/cfh1tlni"
+        }
+      ],
+      "outcome": "MLflow exit 1: data_check test_proper_boundaries failed (1 failed, 5 passed); no split or training runs were created"
+    },
+    "1.0.1": {
+      "release_url": "https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices/releases/tag/1.0.1",
+      "command": "mlflow run https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices.git -v 1.0.1 -P hydra_options=\"etl.sample='sample2.csv'\"",
+      "runs": [
+        {
+          "name": "o4acpeve",
+          "displayName": "wobbly-music-27",
+          "jobType": "download_file",
+          "state": "finished",
+          "createdAt": "2026-11-30T12:37:51Z",
+          "metrics": {},
+          "outputs": [
+            "sample.csv:v1"
+          ],
+          "inputs": [],
+          "url": "https://wandb.ai/rashaq/nyc_airbnb/runs/o4acpeve"
+        },
+        {
+          "name": "ud80g95c",
+          "displayName": "royal-flower-28",
+          "jobType": "basic_cleaning",
+          "state": "finished",
+          "createdAt": "2026-11-30T12:37:57Z",
+          "metrics": {},
+          "outputs": [
+            "clean_sample.csv:v2"
+          ],
+          "inputs": [
+            "sample.csv:v1"
+          ],
+          "url": "https://wandb.ai/rashaq/nyc_airbnb/runs/ud80g95c"
+        },
+        {
+          "name": "2i6t352d",
+          "displayName": "giddy-serenity-29",
+          "jobType": "data_tests",
+          "state": "finished",
+          "createdAt": "2026-11-30T12:38:06Z",
+          "metrics": {},
+          "outputs": [],
+          "inputs": [
+            "clean_sample.csv:v2",
+            "clean_sample.csv:v0"
+          ],
+          "url": "https://wandb.ai/rashaq/nyc_airbnb/runs/2i6t352d"
+        },
+        {
+          "name": "yuz2dtui",
+          "displayName": "worldly-bee-30",
+          "jobType": "train_val_test_split",
+          "state": "finished",
+          "createdAt": "2026-11-30T12:38:15Z",
+          "metrics": {},
+          "outputs": [
+            "trainval_data.csv:v1",
+            "test_data.csv:v1"
+          ],
+          "inputs": [
+            "clean_sample.csv:v2"
+          ],
+          "url": "https://wandb.ai/rashaq/nyc_airbnb/runs/yuz2dtui"
+        },
+        {
+          "name": "iqzp9fb8",
+          "displayName": "fresh-snow-31",
+          "jobType": "train_random_forest",
+          "state": "finished",
+          "createdAt": "2026-11-30T12:38:27Z",
+          "metrics": {
+            "mae": 31.899746277880148,
+            "r2": 0.594355758950539
+          },
+          "outputs": [
+            "random_forest_export:v16"
+          ],
+          "inputs": [
+            "trainval_data.csv:v1"
+          ],
+          "url": "https://wandb.ai/rashaq/nyc_airbnb/runs/iqzp9fb8"
+        }
+      ],
+      "outcome": "MLflow exit 0: data_check 6 passed; split and training completed"
+    }
+  }
+}

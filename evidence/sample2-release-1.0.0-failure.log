@@ -1,0 +1,111 @@
+2026/11/30 12:36:07 INFO mlflow.projects.utils: === Fetching project from https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices.git into /tmp/tmp5mg5bbn0 ===
+2026/11/30 12:36:11 INFO mlflow.utils.conda: Conda environment mlflow-34debcaaa7e8fe2ce5a291f39715a39fbfb3c9db already exists.
+2026/11/30 12:36:11 INFO mlflow.projects.utils: === Created directory /tmp/tmp9d5t8trb for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/30 12:36:11 INFO mlflow.projects.backend.local: === Running command 'source /anaconda/bin/../etc/profile.d/conda.sh && conda activate mlflow-34debcaaa7e8fe2ce5a291f39715a39fbfb3c9db 1>&2 && python main.py $(echo 'etl.sample='"'"'sample2.csv'"'"'') main.steps=\'all\'' in run with ID '5e2f71f464264d0896dfb4fe6c4187ce' === 
+2026/11/30 12:36:15 INFO mlflow.utils.conda: Conda environment mlflow-bcf28ed71a9c1cdcbf38c0151ddafe74a539e737 already exists.
+2026/11/30 12:36:15 INFO mlflow.projects.utils: === Created directory /tmp/tmp4n9bsxif for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/30 12:36:15 INFO mlflow.projects.backend.local: === Running command 'source /anaconda/bin/../etc/profile.d/conda.sh && conda activate mlflow-bcf28ed71a9c1cdcbf38c0151ddafe74a539e737 1>&2 && python run.py sample2.csv sample.csv raw_data 'Raw file as downloaded'' in run with ID '1a36294c38a344f7b18463e1e9fb2bc1' === 
+wandb: Currently logged in as: rashaq to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.22.3
+wandb: Run data is saved locally in /tmp/tmp5mg5bbn0/components/get_data/wandb/run-20261130_123617-l8k01oej
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run upbeat-morning-24
+wandb: ⭐️ View project at https://wandb.ai/rashaq/nyc_airbnb
+wandb: 🚀 View run at https://wandb.ai/rashaq/nyc_airbnb/runs/l8k01oej
+2026-11-30 12:36:18,336 Returning sample sample2.csv
+2026-11-30 12:36:18,336 Uploading sample.csv to Weights & Biases
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mupbeat-morning-24[0m at: [34mhttps://wandb.ai/rashaq/nyc_airbnb/runs/l8k01oej[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20261130_123617-l8k01oej/logs[0m
+2026/11/30 12:36:21 INFO mlflow.projects: === Run (ID '1a36294c38a344f7b18463e1e9fb2bc1') succeeded ===
+2026/11/30 12:36:23 INFO mlflow.utils.conda: Conda environment mlflow-25d86ab82f9ce0145aeef8744a7ec391f0a5cbf3 already exists.
+2026/11/30 12:36:23 INFO mlflow.projects.utils: === Created directory /tmp/tmpr6ig8a1s for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/30 12:36:23 INFO mlflow.projects.backend.local: === Running command 'source /anaconda/bin/../etc/profile.d/conda.sh && conda activate mlflow-25d86ab82f9ce0145aeef8744a7ec391f0a5cbf3 1>&2 && python run.py --input_artifact sample.csv:latest --output_artifact clean_sample.csv --output_type clean_sample --output_description 'Price outliers filtered and last_review converted' --min_price 10 --max_price 350' in run with ID '69b603b9d8a247fd908d3b6674bb3bf0' === 
+wandb: Currently logged in as: rashaq to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.22.3
+wandb: Run data is saved locally in /tmp/tmp5mg5bbn0/src/basic_cleaning/wandb/run-20261130_123624-znz6vf6w
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run magic-butterfly-25
+wandb: ⭐️ View project at https://wandb.ai/rashaq/nyc_airbnb
+wandb: 🚀 View run at https://wandb.ai/rashaq/nyc_airbnb/runs/znz6vf6w
+2026-11-30 12:36:25,639 Downloading input artifact sample.csv:latest
+2026-11-30 12:36:26,509 Filtering prices to [10.0, 350.0] and converting last_review
+2026-11-30 12:36:26,529 Retained 46428 of 48895 rows; missing values are not imputed
+2026-11-30 12:36:26,529 Saving cleaned CSV without an index
+2026-11-30 12:36:26,840 Uploading cleaned artifact clean_sample.csv
+wandb: updating run metadata
+wandb: uploading config.yaml
+wandb: 🚀 View run magic-butterfly-25 at: https://wandb.ai/rashaq/nyc_airbnb/runs/znz6vf6w
+wandb: ⭐️ View project at: https://wandb.ai/rashaq/nyc_airbnb
+wandb: Synced 5 W&B file(s), 0 media file(s), 2 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261130_123624-znz6vf6w/logs
+2026/11/30 12:36:29 INFO mlflow.projects: === Run (ID '69b603b9d8a247fd908d3b6674bb3bf0') succeeded ===
+2026/11/30 12:36:31 INFO mlflow.utils.conda: Conda environment mlflow-1d3186f6d9df0671dc381e55287b886e56c7dacc already exists.
+2026/11/30 12:36:31 INFO mlflow.projects.utils: === Created directory /tmp/tmpx48_bnl8 for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/30 12:36:31 INFO mlflow.projects.backend.local: === Running command 'source /anaconda/bin/../etc/profile.d/conda.sh && conda activate mlflow-1d3186f6d9df0671dc381e55287b886e56c7dacc 1>&2 && pytest . -vv --csv clean_sample.csv:latest --ref clean_sample.csv:reference --kl_threshold 0.2 --min_price 10 --max_price 350' in run with ID '7bcbad6530f4437da68a749db0dd01a7' === 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- <session>/conda-envs/mlflow-1d3186f6d9df0671dc381e55287b886e56c7dacc/bin/python3.13
+cachedir: .pytest_cache
+rootdir: /tmp/tmp5mg5bbn0
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.8
+collecting ... collected 6 items
+
+test_data.py::test_column_names PASSED                                   [ 16%]
+test_data.py::test_neighborhood_names PASSED                             [ 33%]
+test_data.py::test_proper_boundaries FAILED                              [ 50%]
+test_data.py::test_similar_neigh_distrib PASSED                          [ 66%]
+test_data.py::test_row_count PASSED                                      [ 83%]
+test_data.py::test_price_range PASSED                                    [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_proper_boundaries ____________________________
+
+data =              id  ... availability_365
+0          2539  ...              365
+1          2595  ...              355
+2   ...              27
+46426  36485609  ...                2
+46427  36487245  ...               23
+
+[46428 rows x 16 columns]
+
+    def test_proper_boundaries(data: pd.DataFrame):
+        """
+        Test proper longitude and latitude boundaries for properties in and around NYC
+        """
+        idx = data['longitude'].between(-74.25, -73.50) & data['latitude'].between(40.5, 41.2)
+    
+>       assert np.sum(~idx) == 0
+E       assert np.int64(1) == 0
+E        +  where np.int64(1) = <function sum at 0x72b5163dd9b0>(~0        True\n1        True\n2        True\n3        True\n4        True\n         ... \n46423    True\n46424    True\n46425    True\n46426    True\n46427    True\nLength: 46428, dtype: bool)
+E        +    where <function sum at 0x72b5163dd9b0> = np.sum
+
+test_data.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED test_data.py::test_proper_boundaries - assert np.int64(1) == 0
+ +  where np.int64(1) = <function sum at 0x72b5163dd9b0>(~0        True\n1        True\n2        True\n3        True\n4        True\n         ... \n46423    True\n46424    True\n46425    True\n46426    True\n46427    True\nLength: 46428, dtype: bool)
+ +    where <function sum at 0x72b5163dd9b0> = np.sum
+========================= 1 failed, 5 passed in 3.25s ==========================
+Error executing job with overrides: ["etl.sample='sample2.csv'", "main.steps='all'"]
+Traceback (most recent call last):
+  File "/tmp/tmp5mg5bbn0/main.py", line 78, in go
+    mlflow.run(
+    ~~~~~~~~~~^
+        os.path.join(root, "src", "data_check"), "main",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        },
+        ^^
+    )
+    ^
+  File "<session>/conda-envs/mlflow-34debcaaa7e8fe2ce5a291f39715a39fbfb3c9db/lib/python3.13/site-packages/mlflow/projects/__init__.py", line 375, in run
+    _wait_for(submitted_run_obj)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<session>/conda-envs/mlflow-34debcaaa7e8fe2ce5a291f39715a39fbfb3c9db/lib/python3.13/site-packages/mlflow/projects/__init__.py", line 392, in _wait_for
+    raise ExecutionException(f"Run (ID '{run_id}') failed")
+mlflow.exceptions.ExecutionException: Run (ID '7bcbad6530f4437da68a749db0dd01a7') failed
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+2026/11/30 12:36:38 ERROR mlflow.cli: === Run (ID '5e2f71f464264d0896dfb4fe6c4187ce') failed ===
+EXIT=1

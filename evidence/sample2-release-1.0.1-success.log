@@ -1,0 +1,120 @@
+2026/11/30 12:37:41 INFO mlflow.projects.utils: === Fetching project from https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices.git into /tmp/tmpssh0_yys ===
+2026/11/30 12:37:44 INFO mlflow.utils.conda: Conda environment mlflow-34debcaaa7e8fe2ce5a291f39715a39fbfb3c9db already exists.
+2026/11/30 12:37:44 INFO mlflow.projects.utils: === Created directory /tmp/tmpzo5ef3qr for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/30 12:37:44 INFO mlflow.projects.backend.local: === Running command 'source /anaconda/bin/../etc/profile.d/conda.sh && conda activate mlflow-34debcaaa7e8fe2ce5a291f39715a39fbfb3c9db 1>&2 && python main.py $(echo 'etl.sample='"'"'sample2.csv'"'"'') main.steps=\'all\'' in run with ID '1af3af939fee4ea7a67cfd3814338138' === 
+2026/11/30 12:37:48 INFO mlflow.utils.conda: Conda environment mlflow-bcf28ed71a9c1cdcbf38c0151ddafe74a539e737 already exists.
+2026/11/30 12:37:48 INFO mlflow.projects.utils: === Created directory /tmp/tmpd7md2vjg for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/30 12:37:48 INFO mlflow.projects.backend.local: === Running command 'source /anaconda/bin/../etc/profile.d/conda.sh && conda activate mlflow-bcf28ed71a9c1cdcbf38c0151ddafe74a539e737 1>&2 && python run.py sample2.csv sample.csv raw_data 'Raw file as downloaded'' in run with ID '51f4c7bdd3d44b2dac79522076d3aaf5' === 
+wandb: Currently logged in as: rashaq to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run o4acpeve
+wandb: Tracking run with wandb version 0.22.3
+wandb: Run data is saved locally in /tmp/tmpssh0_yys/components/get_data/wandb/run-20261130_123750-o4acpeve
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run wobbly-music-27
+wandb: ⭐️ View project at https://wandb.ai/rashaq/nyc_airbnb
+wandb: 🚀 View run at https://wandb.ai/rashaq/nyc_airbnb/runs/o4acpeve
+2026-11-30 12:37:51,812 Returning sample sample2.csv
+2026-11-30 12:37:51,812 Uploading sample.csv to Weights & Biases
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mwobbly-music-27[0m at: [34mhttps://wandb.ai/rashaq/nyc_airbnb/runs/o4acpeve[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20261130_123750-o4acpeve/logs[0m
+2026/11/30 12:37:53 INFO mlflow.projects: === Run (ID '51f4c7bdd3d44b2dac79522076d3aaf5') succeeded ===
+2026/11/30 12:37:55 INFO mlflow.utils.conda: Conda environment mlflow-25d86ab82f9ce0145aeef8744a7ec391f0a5cbf3 already exists.
+2026/11/30 12:37:55 INFO mlflow.projects.utils: === Created directory /tmp/tmph9wp_nsi for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/30 12:37:55 INFO mlflow.projects.backend.local: === Running command 'source /anaconda/bin/../etc/profile.d/conda.sh && conda activate mlflow-25d86ab82f9ce0145aeef8744a7ec391f0a5cbf3 1>&2 && python run.py --input_artifact sample.csv:latest --output_artifact clean_sample.csv --output_type clean_sample --output_description 'Price outliers filtered and last_review converted' --min_price 10 --max_price 350' in run with ID '88b58a2ffbd5435d978c9fc8a526f679' === 
+wandb: Currently logged in as: rashaq to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.22.3
+wandb: Run data is saved locally in /tmp/tmpssh0_yys/src/basic_cleaning/wandb/run-20261130_123757-ud80g95c
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run royal-flower-28
+wandb: ⭐️ View project at https://wandb.ai/rashaq/nyc_airbnb
+wandb: 🚀 View run at https://wandb.ai/rashaq/nyc_airbnb/runs/ud80g95c
+2026-11-30 12:37:58,026 Downloading input artifact sample.csv:latest
+2026-11-30 12:37:58,910 Filtering prices to [10.0, 350.0] and converting last_review
+2026-11-30 12:37:58,935 Retained 46427 of 48895 rows; missing values are not imputed
+2026-11-30 12:37:58,936 Saving cleaned CSV without an index
+2026-11-30 12:37:59,249 Uploading cleaned artifact clean_sample.csv
+wandb: updating run metadata
+wandb: uploading summary, console lines 1-4
+wandb: 🚀 View run royal-flower-28 at: https://wandb.ai/rashaq/nyc_airbnb/runs/ud80g95c
+wandb: ⭐️ View project at: https://wandb.ai/rashaq/nyc_airbnb
+wandb: Synced 5 W&B file(s), 0 media file(s), 2 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261130_123757-ud80g95c/logs
+2026/11/30 12:38:01 INFO mlflow.projects: === Run (ID '88b58a2ffbd5435d978c9fc8a526f679') succeeded ===
+2026/11/30 12:38:04 INFO mlflow.utils.conda: Conda environment mlflow-1d3186f6d9df0671dc381e55287b886e56c7dacc already exists.
+2026/11/30 12:38:04 INFO mlflow.projects.utils: === Created directory /tmp/tmp4zb33w6w for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/30 12:38:04 INFO mlflow.projects.backend.local: === Running command 'source /anaconda/bin/../etc/profile.d/conda.sh && conda activate mlflow-1d3186f6d9df0671dc381e55287b886e56c7dacc 1>&2 && pytest . -vv --csv clean_sample.csv:latest --ref clean_sample.csv:reference --kl_threshold 0.2 --min_price 10 --max_price 350' in run with ID 'd86892fce9ea4b2c8a791bbf8ace604a' === 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- <session>/conda-envs/mlflow-1d3186f6d9df0671dc381e55287b886e56c7dacc/bin/python3.13
+cachedir: .pytest_cache
+rootdir: /tmp/tmpssh0_yys
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.8
+collecting ... collected 6 items
+
+test_data.py::test_column_names PASSED                                   [ 16%]
+test_data.py::test_neighborhood_names PASSED                             [ 33%]
+test_data.py::test_proper_boundaries PASSED                              [ 50%]
+test_data.py::test_similar_neigh_distrib PASSED                          [ 66%]
+test_data.py::test_row_count PASSED                                      [ 83%]
+test_data.py::test_price_range PASSED                                    [100%]
+
+============================== 6 passed in 2.98s ===============================
+2026/11/30 12:38:10 INFO mlflow.projects: === Run (ID 'd86892fce9ea4b2c8a791bbf8ace604a') succeeded ===
+2026/11/30 12:38:12 INFO mlflow.utils.conda: Conda environment mlflow-4bcddfe227c0843d2355caf89a29c0c84db64650 already exists.
+2026/11/30 12:38:12 INFO mlflow.projects.utils: === Created directory /tmp/tmp4161ro3r for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/30 12:38:12 INFO mlflow.projects.backend.local: === Running command 'source /anaconda/bin/../etc/profile.d/conda.sh && conda activate mlflow-4bcddfe227c0843d2355caf89a29c0c84db64650 1>&2 && python run.py clean_sample.csv:latest 0.2 --random_seed 42 --stratify_by neighbourhood_group' in run with ID 'cdcacdfba3ea4bf19c9e1ca914fe10fd' === 
+wandb: Currently logged in as: rashaq to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run yuz2dtui
+wandb: Tracking run with wandb version 0.22.3
+wandb: Run data is saved locally in /tmp/tmpssh0_yys/components/train_val_test_split/wandb/run-20261130_123815-yuz2dtui
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run worldly-bee-30
+wandb: ⭐️ View project at https://wandb.ai/rashaq/nyc_airbnb
+wandb: 🚀 View run at https://wandb.ai/rashaq/nyc_airbnb/runs/yuz2dtui
+2026-11-30 12:38:15,853 Fetching artifact clean_sample.csv:latest
+2026-11-30 12:38:16,754 Splitting trainval and test
+2026-11-30 12:38:16,794 Uploading trainval_data.csv dataset
+2026-11-30 12:38:18,879 Uploading test_data.csv dataset
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mworldly-bee-30[0m at: [34mhttps://wandb.ai/rashaq/nyc_airbnb/runs/yuz2dtui[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20261130_123815-yuz2dtui/logs[0m
+2026/11/30 12:38:21 INFO mlflow.projects: === Run (ID 'cdcacdfba3ea4bf19c9e1ca914fe10fd') succeeded ===
+2026/11/30 12:38:24 INFO mlflow.utils.conda: Conda environment mlflow-77f7b9cf4e6b6c3d448c9ef9fa667e947bd2858d already exists.
+2026/11/30 12:38:24 INFO mlflow.projects.utils: === Created directory /tmp/tmpchydtop3 for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/30 12:38:24 INFO mlflow.projects.backend.local: === Running command 'source /anaconda/bin/../etc/profile.d/conda.sh && conda activate mlflow-77f7b9cf4e6b6c3d448c9ef9fa667e947bd2858d 1>&2 && python run.py --trainval_artifact trainval_data.csv:latest \
+              --val_size 0.2 \
+              --random_seed 42 \
+              --stratify_by neighbourhood_group \
+              --rf_config /tmp/tmp_a8hw8z5/rf_config.json \
+              --max_tfidf_features 30 \
+              --output_artifact random_forest_export' in run with ID '37b57bfc14514b57ab92a1125d0d379d' === 
+wandb: Currently logged in as: rashaq to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.22.3
+wandb: Run data is saved locally in /tmp/tmpssh0_yys/src/train_random_forest/wandb/run-20261130_123826-iqzp9fb8
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run fresh-snow-31
+wandb: ⭐️ View project at https://wandb.ai/rashaq/nyc_airbnb
+wandb: 🚀 View run at https://wandb.ai/rashaq/nyc_airbnb/runs/iqzp9fb8
+2026-11-30 12:38:28,529 Minimum price: 10, Maximum price: 350
+2026-11-30 12:38:28,560 Preparing sklearn pipeline
+2026-11-30 12:38:28,561 Fitting
+2026-11-30 12:38:43,218 Scoring
+2026-11-30 12:38:43,445 Score: 0.594355758950539
+2026-11-30 12:38:43,445 MAE: 31.899746277880148
+2026-11-30 12:38:43,445 Exporting model
+wandb: Adding directory to artifact (/tmp/tmpvz04ctyz/random_forest_dir)... Done. 0.1s
+wandb: updating run metadata
+wandb: uploading config.yaml
+wandb: 
+wandb: Run summary:
+wandb: mae 31.89975
+wandb:  r2 0.59436
+wandb: 
+wandb: 🚀 View run fresh-snow-31 at: https://wandb.ai/rashaq/nyc_airbnb/runs/iqzp9fb8
+wandb: ⭐️ View project at: https://wandb.ai/rashaq/nyc_airbnb
+wandb: Synced 5 W&B file(s), 1 media file(s), 3 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261130_123826-iqzp9fb8/logs
+2026/11/30 12:38:50 INFO mlflow.projects: === Run (ID '37b57bfc14514b57ab92a1125d0d379d') succeeded ===
+2026/11/30 12:38:50 INFO mlflow.projects: === Run (ID '1af3af939fee4ea7a67cfd3814338138') succeeded ===
+EXIT=0

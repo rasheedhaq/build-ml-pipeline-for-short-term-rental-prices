@@ -6,46 +6,63 @@ to be retrained with the same cadence, necessitating an end-to-end pipeline that
 
 In this project you will build such a pipeline.
 
-## Recovery status
+## Submission links
 
-This copy implements the W&B artifact-oriented component contracts. The download,
-cleaning, EDA, data validation, splitting, hyperparameter search and held-out test
-runs completed in W&B. The W&B project is **public**: logged-out visitors can open
-its project, Runs and Artifacts pages and the run, artifact and lineage pages below.
-The public repository releases and the release-linked sample2 failure and recovery
-are still pending.
-Local unit tests use mocked W&B boundaries, so they are not evidence that artifacts
-were published.
-See [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md) for what is complete and what remains.
+- **Public GitHub repository:** https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices
+  - [Release 1.0.0](https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices/releases/tag/1.0.0): initial pipeline (price/date cleaning only).
+  - [Release 1.0.1](https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices/releases/tag/1.0.1): basic_cleaning drops listings outside the NYC bounding box.
+- **Public W&B project:** https://wandb.ai/rashaq/nyc_airbnb ([Runs](https://wandb.ai/rashaq/nyc_airbnb/table), [Artifacts](https://wandb.ai/rashaq/nyc_airbnb/artifacts), [prod model lineage](https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v12/lineage)).
 
-### Authentic evidence checkpoint
+See [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md) for the requirement-by-requirement evidence.
 
-- [W&B project](https://wandb.ai/rashaq/nyc_airbnb) (public; logged-out access verified: [Runs](https://wandb.ai/rashaq/nyc_airbnb/table), [Artifacts](https://wandb.ai/rashaq/nyc_airbnb/artifacts), [prod model lineage](https://wandb.ai/rashaq/nyc_airbnb/artifacts/model_export/random_forest_export/v12/lineage)).
+### W&B evidence
+
 - `sample.csv:v0`, type `raw_data`: [download run](https://wandb.ai/rashaq/nyc_airbnb/runs/86u8bhmw).
-- `clean_sample.csv:v0`, type `clean_sample`, fixed alias `reference`: [cleaning run](https://wandb.ai/rashaq/nyc_airbnb/runs/ni36p8tt).
+- `clean_sample.csv:v0`, type `clean_sample`, fixed alias `reference`: [cleaning run](https://wandb.ai/rashaq/nyc_airbnb/runs/ni36p8tt); [data check run](https://wandb.ai/rashaq/nyc_airbnb/runs/86k5s0o6).
 - `trainval_data.csv:v0` and `test_data.csv:v0`: [split run](https://wandb.ai/rashaq/nyc_airbnb/runs/7iht7rx7).
-- [Executed EDA run](https://wandb.ai/rashaq/nyc_airbnb/runs/at59tobn), consuming `sample.csv:v0`; genuine notebook outputs preserved.
+- [Executed EDA run](https://wandb.ai/rashaq/nyc_airbnb/runs/at59tobn), consuming `sample.csv:v0`; the root [EDA.ipynb](EDA.ipynb) keeps its genuine outputs.
 - `random_forest_export:v0`, type `model_export`: [baseline training run](https://wandb.ai/rashaq/nyc_airbnb/runs/cc4grcqs), validation MAE 34.12760059704365 and R2 0.5519152667668663.
-- Fifteen distinct Hydra grid jobs completed on `trainval_data.csv:v0`; comparison includes the baseline for 16 candidates total.
-- `random_forest_export:v12` has the verified `prod` alias: [winning validation run](https://wandb.ai/rashaq/nyc_airbnb/runs/kyp2v573), MAE 33.8041660214768 and R2 0.5653887296334597.
-- [Comparison](evidence/model-comparison.csv) and [selection record](evidence/model-selection.json) were exported from actual completed W&B producer records. The winner uses 30 TF-IDF features, RF `max_features=0.33`, 100 trees and two workers. These settings are saved in `config.yaml`; held-out data was not used for selection.
-- [Held-out evaluation run](https://wandb.ai/rashaq/nyc_airbnb/runs/erqqcshu) consumed `random_forest_export:v12` and `test_data.csv:v0`: test MAE 33.28832112724478, R2 0.580844393246321. Test MAE is 0.5158448942320248 lower than validation MAE. [Evaluation record](evidence/test-evaluation.json) was exported from the actual completed run after model selection.
+- Fifteen distinct Hydra grid jobs completed on `trainval_data.csv:v0` (`random_forest_export:v1`–`v15`); with the baseline, 16 candidates were compared.
+- `random_forest_export:v12` has the `prod` alias: [winning validation run](https://wandb.ai/rashaq/nyc_airbnb/runs/kyp2v573), MAE 33.8041660214768 and R2 0.5653887296334597.
+- [Comparison](evidence/model-comparison.csv) and [selection record](evidence/model-selection.json) were exported from the completed W&B runs. The winner uses 30 TF-IDF features, RF `max_features=0.33`, 100 trees and two workers; these settings are saved in `config.yaml`. Held-out data was not used for selection.
+- [Held-out evaluation run](https://wandb.ai/rashaq/nyc_airbnb/runs/erqqcshu) consumed `random_forest_export:v12` and `test_data.csv:v0`: test MAE 33.28832112724478, R2 0.580844393246321 ([evaluation record](evidence/test-evaluation.json)).
+- The [anonymous inventory](evidence/wandb-public-inventory.json), [logged-out page check](evidence/wandb-anonymous-page-check.json) and [incognito workspace screenshot](evidence/wandb-public-workspace-incognito.png) show the project is public.
 
-- The [anonymous inventory](evidence/wandb-public-inventory.json) and
-  [logged-out page check](evidence/wandb-anonymous-page-check.json) were recorded without
-  credentials or cookies. A control URL for a missing project shows a 404 page, while
-  every project page above renders its runs, artifacts and aliases.
+### Release 1.0.0 vs sample2.csv: expected failure
 
-These links point to real runs and artifact versions. The release evidence is still
-pending, so do not submit until the remaining gates pass.
+```bash
+mlflow run https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices.git \
+  -v 1.0.0 -P hydra_options="etl.sample='sample2.csv'"
+```
 
-### Publication gates
+The pipeline exited with status 1. `test_proper_boundaries` failed (`assert np.int64(1) == 0`: one
+listing lies outside the NYC box; 1 failed, 5 passed). No split or training run was created.
 
-The W&B visibility gate has passed. The public source repository must be confirmed
-before publication.
-Do not push to the Udacity upstream remote or the enclosing workspace repository.
-Only after public access passes can the initial release, authentic sample2
-failure, corrected patch release and clean-extraction ZIP checks be completed.
+- [download run](https://wandb.ai/rashaq/nyc_airbnb/runs/l8k01oej) → `sample.csv:v1`
+- [cleaning run](https://wandb.ai/rashaq/nyc_airbnb/runs/znz6vf6w) → `clean_sample.csv:v1` (46,428 of 48,895 rows)
+- [data check run](https://wandb.ai/rashaq/nyc_airbnb/runs/cfh1tlni) consumed `clean_sample.csv:v1` and `reference` (`v0`)
+- [Sanitized console log](evidence/sample2-release-1.0.0-failure.log)
+
+### Release 1.0.1 vs sample2.csv: success
+
+Release 1.0.1 keeps only rows with longitude in [-74.25, -73.50] and latitude in [40.5, 41.2].
+
+```bash
+mlflow run https://github.com/rasheedhaq/build-ml-pipeline-for-short-term-rental-prices.git \
+  -v 1.0.1 -P hydra_options="etl.sample='sample2.csv'"
+```
+
+The pipeline exited with status 0:
+
+- [download run](https://wandb.ai/rashaq/nyc_airbnb/runs/o4acpeve) → `sample.csv:v1`
+- [cleaning run](https://wandb.ai/rashaq/nyc_airbnb/runs/ud80g95c) → `clean_sample.csv:v2` (46,427 of 48,895 rows)
+- [data check run](https://wandb.ai/rashaq/nyc_airbnb/runs/2i6t352d): 6 passed
+- [split run](https://wandb.ai/rashaq/nyc_airbnb/runs/yuz2dtui) → `trainval_data.csv:v1`, `test_data.csv:v1`
+- [training run](https://wandb.ai/rashaq/nyc_airbnb/runs/iqzp9fb8) → `random_forest_export:v16` (validation MAE 31.899746277880148, R2 0.594355758950539)
+- [Sanitized console log](evidence/sample2-release-1.0.1-success.log) and [run/artifact record](evidence/sample2-release-runs.json)
+
+The sample2 model is new-data evidence only; `prod` remains on `random_forest_export:v12` and
+`reference` remains on `clean_sample.csv:v0`.
 
 Run local regression tests in an isolated Python 3.13 environment:
 
@@ -54,10 +71,9 @@ python -m pip install -r requirements-test.txt
 MLFLOW_DISABLE_TELEMETRY=true MPLBACKEND=Agg python -m pytest -q
 ```
 
-The local suite also checks the supplied sample1 against the initial cleaning and
-validation rules and reproduces sample2's expected geographic validation failure.
-These are offline regression tests, not a substitute for the required public
-1.0.0 failure and 1.0.1 recovery runs.
+The local suite also checks that sample1 and sample2 pass validation after cleaning
+and that cleaning drops rows outside the NYC boundaries. These offline tests use mocked
+W&B boundaries; the public release runs above are the published evidence.
 
 Artifact names, types, descriptions and aliases are configured in `config.yaml`.
 Set `WANDB_ENTITY` securely in the terminal, or set the non-secret `main.entity`
@@ -99,10 +115,8 @@ they do not accept terms or modify shared Conda settings.
 The EDA environment pins setuptools 80.9.0 because ydata-profiling 4.17.0 imports
 the legacy `pkg_resources` module, removed by newer setuptools releases.
 
-The current cleaning implementation is the **initial-release candidate**: it applies
-price/date cleaning only. Do not add the geographic correction until the initial
-release's sample2 boundary-test failure has been recorded. The previous corrected
-implementation is preserved separately and has not been modified.
+Cleaning applies the price range, parses `last_review` and, since release 1.0.1,
+drops listings outside the NYC longitude/latitude bounds.
 
 Run the specified 15-job validation grid without repeating download or splitting:
 
